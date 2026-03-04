@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Sarah Benali — Médecin Généraliste</title>
+  <meta name="description" content="Cabinet médical du Dr. Sarah Benali, médecin généraliste à Casablanca. Consultations, suivi, urgences. Prenez rendez-vous en ligne." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ══════════════════════════════════════════
+       TOKENS
+    ══════════════════════════════════════════ */
+    :root {
+      --navy:      #0d2137;
+      --navy-2:    #163352;
+      --navy-3:    #1e456b;
+      --teal:      #2a7f7f;
+      --teal-l:    #3a9f9f;
+      --teal-dim:  rgba(42,127,127,.14);
+      --teal-glow: rgba(42,127,127,.25);
+      --sage:      #8fbc8f;
+      --gold:      #c9a96e;
+      --gold-dim:  rgba(201,169,110,.15);
+
+      --bg:        #f7f5f2;
+      --bg-2:      #efecea;
+      --bg-3:      #e7e3df;
+      --white:     #ffffff;
+
+      --text:      #0d2137;
+      --text-2:    #3a5068;
+      --text-3:    #6b8299;
+
+      --line:      rgba(13,33,55,.10);
+      --line-s:    rgba(13,33,55,.18);
+
+      --sh-sm: 0 4px 20px rgba(13,33,55,.07);
+      --sh-md: 0 12px 48px rgba(13,33,55,.10);
+      --sh-lg: 0 28px 80px rgba(13,33,55,.13);
+
+      --r:    12px;
+      --r-lg: 20px;
+      --r-xl: 30px;
+
+      --font-d: "Cormorant Garamond", Georgia, serif;
+      --font-b: "DM Sans", system-ui, sans-serif;
+
+      --e:  cubic-bezier(.16,1,.3,1);
+      --es: cubic-bezier(.34,1.56,.64,1);
+
+      --wrap: 1120px;
+    }
+
+    /* ══════════════════════════════════════════
+       BASE
+    ══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+    body {
+      font-family: var(--font-b);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    ::selection { background: var(--teal); color: #fff; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-2); }
+    ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 99px; }
+
+    :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+
+    .container {
+      width: min(var(--wrap), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* ══════════════════════════════════════════
+       SCROLL PROGRESS
+    ══════════════════════════════════════════ */
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+      z-index: 9999;
+      transition: width .1s linear;
+    }
+
+    /* ══════════════════════════════════════════
+       HEADER
+    ══════════════════════════════════════════ */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247,245,242,.90);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand__mark {
+      width: 42px; height: 42px;
+      border-radius: 14px;
+      background: var(--navy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand__mark svg { width: 22px; height: 22px; }
+
+    .brand__text { display: flex; flex-direction: column; gap: 0; }
+
+    .brand__name {
+      font-family: var(--font-d);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -.01em;
+      line-height: 1.1;
+    }
+
+    .brand__sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-3);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-2);
+    }
+
+    .nav a {
+      padding: 8px 14px;
+      border-radius: var(--r);
+      transition: background .2s var(--e), color .2s var(--e);
+    }
+    .nav a:hover { background: var(--bg-2); color: var(--navy); }
+
+    .btn-rdv {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: var(--r);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background .2s var(--e), transform .2s var(--es), box-shadow .2s var(--e);
+    }
+    .btn-rdv:hover { background: var(--navy-3); transform: translateY(-2px); box-shadow: var(--sh-sm); }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px; height: 40px;
+      padding: 10px;
+      background: var(--bg-2);
+      border-radius: var(--r);
+      transition: background .2s;
+    }
+    .burger span {
+      display: block;
+      height: 1.5px;
+      background: var(--navy);
+      border-radius: 99px;
+      transition: transform .3s var(--e), opacity .3s;
+    }
+    .burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      border-top: 1px solid var(--line);
+      background: rgba(247,245,242,.97);
+      backdrop-filter: blur(20px);
+    }
+    .mobile-menu__inner {
+      display: grid;
+      gap: 8px;
+      padding: 14px 0 18px;
+    }
+    .mobile-link {
+      display: block;
+      padding: 12px 16px;
+      border-radius: var(--r);
+      border: 1px solid var(--line);
+      background: var(--white);
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--text-2);
+      transition: background .2s, color .2s, transform .2s var(--e);
+    }
+    .mobile-link:hover { background: var(--bg-2); color: var(--navy); transform: translateX(4px); }
+
+    /* ══════════════════════════════════════════
+       BUTTONS (global)
+    ══════════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: var(--r);
+      font-family: var(--font-b);
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: transform .22s var(--es), box-shadow .22s var(--e), background .22s;
+      will-change: transform;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: scale(.97); }
+
+    .btn--primary {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      box-shadow: 0 6px 28px rgba(13,33,55,.22);
+    }
+    .btn--primary:hover { background: var(--navy-3); box-shadow: 0 10px 36px rgba(13,33,55,.30); }
+
+    .btn--teal {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      box-shadow: 0 6px 28px var(--teal-glow);
+    }
+    .btn--teal:hover { background: var(--teal-l); box-shadow: 0 10px 36px var(--teal-glow); }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid var(--line-s);
+    }
+    .btn--outline:hover { background: var(--bg-2); border-color: var(--navy); }
+
+    .btn--wa {
+      background: #25D366;
+      color: #fff;
+      border: none;
+      box-shadow: 0 6px 24px rgba(37,211,102,.30);
+    }
+    .btn--wa:hover { background: #20ba5a; box-shadow: 0 10px 32px rgba(37,211,102,.40); }
+
+    .btn--mail {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      box-shadow: 0 6px 24px var(--teal-glow);
+    }
+    .btn--mail:hover { background: var(--teal-l); }
+
+    .btn--sm { padding: 10px 20px; font-size: 13.5px; }
+    .btn--lg { padding: 15px 32px; font-size: 15.5px; }
+
+    /* ══════════════════════════════════════════
+       SECTION COMMONS
+    ══════════════════════════════════════════ */
+    .section { padding: 96px 0; }
+    .section--alt { background: var(--bg-2); }
+    .section--dark { background: var(--navy); color: var(--white); }
+    .section--dark .text-muted { color: rgba(255,255,255,.60); }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .section-label::before {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--teal);
+      border-radius: 99px;
+    }
+
+    .section-title {
+      font-family: var(--font-d);
+      font-size: clamp(32px, 3.5vw, 48px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.08;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .section--dark .section-title { color: var(--white); }
+
+    .section-sub {
+      font-size: 16.5px;
+      color: var(--text-2);
+      line-height: 1.85;
+      max-width: 60ch;
+    }
+
+    .section-head { margin-bottom: 48px; }
+
+    /* ══════════════════════════════════════════
+       REVEAL ANIMATION
+    ══════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .75s var(--e), transform .75s var(--e);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: .08s; }
+    .reveal-d2 { transition-delay: .16s; }
+    .reveal-d3 { transition-delay: .24s; }
+    .reveal-d4 { transition-delay: .32s; }
+
+    /* ══════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      background: var(--navy);
+      overflow: hidden;
+      padding: 80px 0 60px;
+    }
+
+    /* Geometric texture */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    /* Radial light */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(42,127,127,.25), transparent 65%),
+        radial-gradient(ellipse 50% 80% at 5% 80%, rgba(201,169,110,.12), transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 99px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.07);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255,255,255,.75);
+      letter-spacing: .04em;
+      margin-bottom: 20px;
+    }
+
+    .hero__eyebrow span {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .3; }
+    }
+
+    .hero__title {
+      font-family: var(--font-d);
+      font-size: clamp(44px, 5.5vw, 76px);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -.03em;
+      line-height: 1.00;
+      margin-bottom: 20px;
+    }
+
+    .hero__title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero__sub {
+      font-size: 17px;
+      color: rgba(255,255,255,.65);
+      line-height: 1.80;
+      max-width: 50ch;
+      margin-bottom: 36px;
+    }
+
+    .hero__actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+
+    .hero__stats {
+      display: flex;
+      gap: 32px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+
+    .stat { display: flex; flex-direction: column; gap: 3px; }
+    .stat__n {
+      font-family: var(--font-d);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: -.02em;
+      line-height: 1;
+    }
+    .stat__l { font-size: 12.5px; color: rgba(255,255,255,.50); font-weight: 500; }
+
+    /* Hero visual card */
+    .hero__visual {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--r-xl);
+      padding: 24px;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-card__header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--teal-l));
+      display: grid;
+      place-items: center;
+      font-family: var(--font-d);
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,.20);
+    }
+
+    .doc-info { display: flex; flex-direction: column; gap: 2px; }
+    .doc-name { font-weight: 700; font-size: 15px; color: #fff; }
+    .doc-spec { font-size: 12px; color: rgba(255,255,255,.55); }
+
+    .badge-online {
+      margin-left: auto;
+      background: rgba(143,188,143,.18);
+      border: 1px solid rgba(143,188,143,.35);
+      color: var(--sage);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge-online::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+      animation: blink 2s infinite;
+    }
+
+    .hero-slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: var(--r);
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 8px;
+      transition: background .2s;
+    }
+    .hero-slot:hover { background: rgba(255,255,255,.10); }
+    .hero-slot:last-child { margin-bottom: 0; }
+
+    .slot-time { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.85); }
+    .slot-type { font-size: 12px; color: rgba(255,255,255,.45); }
+    .slot-tag {
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .slot-tag--free { background: rgba(143,188,143,.18); color: var(--sage); border: 1px solid rgba(143,188,143,.30); }
+    .slot-tag--taken { background: rgba(255,255,255,.08); color: rgba(255,255,255,.40); }
+
+    .mini-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--r-lg);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mini-icon {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .mini-icon svg { width: 20px; height: 20px; }
+    .mini-text { display: flex; flex-direction: column; gap: 1px; }
+    .mini-text strong { font-size: 13.5px; color: #fff; font-weight: 600; }
+    .mini-text span { font-size: 11.5px; color: rgba(255,255,255,.45); }
+
+    /* ══════════════════════════════════════════
+       ABOUT
+    ══════════════════════════════════════════ */
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about__portrait {
+      position: relative;
+    }
+
+    .portrait-wrap {
+      position: relative;
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-3) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* SVG doctor illustration placeholder */
+    .portrait-svg {
+      width: 75%;
+      opacity: .90;
+    }
+
+    .portrait-badge {
+      position: absolute;
+      bottom: 20px;
+      left: -20px;
+      background: var(--white);
+      border-radius: var(--r-lg);
+      padding: 14px 18px;
+      box-shadow: var(--sh-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pb-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--teal-dim);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .pb-icon svg { width: 20px; height: 20px; color: var(--teal); }
+    .pb-text strong { display: block; font-size: 18px; font-weight: 700; color: var(--navy); font-family: var(--font-d); }
+    .pb-text span { font-size: 11.5px; color: var(--text-3); font-weight: 500; }
+
+    .about__content {}
+
+    .about__bio {
+      font-size: 16px;
+      color: var(--text-2);
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .certs {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .cert {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--r);
+      border: 1px solid var(--line);
+      background: var(--white);
+      transition: transform .2s var(--es), box-shadow .2s var(--e);
+    }
+    .cert:hover { transform: translateX(4px); box-shadow: var(--sh-sm); }
+
+    .cert-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .cert span { font-size: 14px; font-weight: 500; color: var(--text-2); }
+
+    /* ══════════════════════════════════════════
+       SERVICES
+    ══════════════════════════════════════════ */
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .28s var(--es), box-shadow .28s var(--e), border-color .28s var(--e);
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--navy));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .35s var(--e);
+    }
+
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--sh-md); border-color: var(--line-s); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: var(--teal-dim);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+    .service-icon svg { width: 24px; height: 24px; color: var(--teal); }
+
+    .service-title {
+      font-family: var(--font-d);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      letter-spacing: -.01em;
+    }
+
+    .service-desc {
+      font-size: 14.5px;
+      color: var(--text-2);
+      line-height: 1.80;
+      margin-bottom: 18px;
+    }
+
+    .service-list { display: grid; gap: 6px; }
+    .service-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+    .service-list li::before {
+      content: "✓";
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-dim);
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ══════════════════════════════════════════
+       SCHEDULE / HORAIRES
+    ══════════════════════════════════════════ */
+    .schedule__grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .schedule-table {
+      background: var(--navy);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+    }
+
+    .schedule-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .schedule-header h3 {
+      font-family: var(--font-d);
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .schedule-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      transition: background .2s;
+    }
+    .schedule-row:last-child { border-bottom: none; }
+    .schedule-row:hover { background: rgba(255,255,255,.04); }
+
+    .day-name { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.85); }
+    .day-hours {
+      font-size: 13.5px;
+      color: rgba(255,255,255,.50);
+    }
+    .day-badge {
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .day-badge--open { background: rgba(143,188,143,.16); color: var(--sage); }
+    .day-badge--closed { background: rgba(255,255,255,.07); color: rgba(255,255,255,.35); }
+
+    .info-cards { display: grid; gap: 14px; }
+
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: transform .22s var(--es), box-shadow .22s var(--e);
+    }
+    .info-card:hover { transform: translateY(-2px); box-shadow: var(--sh-sm); }
+
+    .info-card__icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--gold-dim);
+    }
+    .info-card__icon svg { width: 20px; height: 20px; color: var(--gold); }
+    .info-card__icon--teal { background: var(--teal-dim); }
+    .info-card__icon--teal svg { color: var(--teal); }
+
+    .info-card__body {}
+    .info-card__title { font-weight: 700; font-size: 14.5px; color: var(--navy); margin-bottom: 3px; }
+    .info-card__text { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+
+    /* ══════════════════════════════════════════
+       TESTIMONIALS
+    ══════════════════════════════════════════ */
+    .testimonials__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .testi-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 28px 24px;
+      transition: transform .25s var(--es), box-shadow .25s var(--e);
+    }
+    .testi-card:hover { transform: translateY(-4px); box-shadow: var(--sh-md); }
+
+    .testi-stars { display: flex; gap: 3px; margin-bottom: 16px; }
+    .testi-stars svg { width: 16px; height: 16px; color: var(--gold); }
+
+    .testi-text {
+      font-size: 15px;
+      color: var(--text-2);
+      line-height: 1.80;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+
+    .testi-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-d);
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .testi-name { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .testi-role { font-size: 12px; color: var(--text-3); }
+
+    /* ══════════════════════════════════════════
+       MAP / LOCATION
+    ══════════════════════════════════════════ */
+    .location__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .map-placeholder {
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--navy);
+      position: relative;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* SVG map illustration */
+    .map-placeholder__svg { width: 100%; height: 100%; }
+
+    .map-pin {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -60%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,.40));
+    }
+
+    .map-pin__dot {
+      width: 18px; height: 18px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: var(--gold);
+    }
+    .map-pin__shadow {
+      width: 12px; height: 5px;
+      border-radius: 50%;
+      background: rgba(0,0,0,.25);
+      margin-top: 2px;
+    }
+
+    .directions-cards { display: grid; gap: 12px; }
+
+    .dir-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: background .2s, transform .2s var(--es), box-shadow .2s var(--e);
+      text-decoration: none;
+    }
+    .dir-card:hover { background: var(--bg-2); transform: translateX(4px); box-shadow: var(--sh-sm); }
+
+    .dir-icon {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: var(--teal-dim);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .dir-icon svg { width: 20px; height: 20px; color: var(--teal); }
+
+    .dir-body {}
+    .dir-title { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .dir-sub { font-size: 12.5px; color: var(--text-3); }
+
+    /* ══════════════════════════════════════════
+       CONTACT
+    ══════════════════════════════════════════ */
+    .contact__grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-info {
+      background: var(--navy);
+      border-radius: var(--r-xl);
+      padding: 36px 30px;
+      color: #fff;
+    }
+
+    .contact-info h3 {
+      font-family: var(--font-d);
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      letter-spacing: -.02em;
+    }
+
+    .contact-info p {
+      font-size: 14.5px;
+      color: rgba(255,255,255,.60);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    .cinfo-rows { display: grid; gap: 12px; }
+
+    .cinfo-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      border-radius: var(--r);
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      transition: background .2s;
+    }
+    .cinfo-row:hover { background: rgba(255,255,255,.10); }
+
+    .cinfo-row__icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.10);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .cinfo-row__icon svg { width: 18px; height: 18px; color: var(--gold); }
+
+    .cinfo-row__body { display: flex; flex-direction: column; gap: 1px; }
+    .cinfo-row__label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.40); text-transform: uppercase; letter-spacing: .07em; }
+    .cinfo-row__value { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.90); }
+
+    .contact-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .contact-cta-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--r);
+      font-family: var(--font-b);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform .22s var(--es), opacity .22s;
+      text-decoration: none;
+      border: none;
+    }
+    .contact-cta-btn:hover { transform: translateY(-2px); opacity: .92; }
+    .contact-cta-btn:active { transform: scale(.97); }
+
+    .contact-cta-btn--wa {
+      background: #25D366;
+      color: #fff;
+    }
+
+    .contact-cta-btn--mail {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .cta-btn-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.20);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .cta-btn-icon svg { width: 18px; height: 18px; }
+
+    /* Contact Form */
+    .contact-form {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 36px 30px;
+      box-shadow: var(--sh-sm);
+    }
+
+    .contact-form h3 {
+      font-family: var(--font-d);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: -.02em;
+    }
+
+    .contact-form p {
+      font-size: 14px;
+      color: var(--text-3);
+      margin-bottom: 28px;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .field { display: grid; gap: 7px; margin-bottom: 16px; }
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--text-3);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: var(--font-b);
+      font-size: 15px;
+      padding: 12px 16px;
+      border: 1.5px solid var(--line-s);
+      border-radius: var(--r);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s, transform .2s var(--e);
+      width: 100%;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder { color: var(--text-3); }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-dim);
+      transform: translateY(-1px);
+      background: var(--white);
+    }
+
+    .field textarea { resize: vertical; min-height: 110px; line-height: 1.65; }
+
+    .form-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+
+    .form-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-3);
+      line-height: 1.60;
+    }
+
+    /* ══════════════════════════════════════════
+       CTA BANNER
+    ══════════════════════════════════════════ */
+    .cta-banner {
+      background: var(--teal);
+      padding: 72px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .cta-banner__inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .cta-banner__inner h2 {
+      font-family: var(--font-d);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -.03em;
+      margin-bottom: 14px;
+    }
+
+    .cta-banner__inner p {
+      font-size: 17px;
+      color: rgba(255,255,255,.75);
+      max-width: 52ch;
+      margin: 0 auto 32px;
+      line-height: 1.75;
+    }
+
+    .cta-banner__actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    .btn--white {
+      background: #fff;
+      color: var(--teal);
+      border: none;
+      font-weight: 700;
+    }
+    .btn--white:hover { background: var(--bg); box-shadow: 0 10px 36px rgba(0,0,0,.18); }
+
+    .btn--outline-white {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,.40);
+      font-weight: 600;
+    }
+    .btn--outline-white:hover { border-color: rgba(255,255,255,.80); background: rgba(255,255,255,.08); }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    .footer {
+      background: var(--navy);
+      padding: 60px 0 30px;
+    }
+
+    .footer__top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      margin-bottom: 30px;
+    }
+
+    .footer-brand .brand__name { color: #fff; font-size: 18px; }
+    .footer-brand .brand__sub { color: rgba(255,255,255,.40); }
+
+    .footer-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,.50);
+      line-height: 1.75;
+      margin-top: 14px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-d);
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .footer-links { display: grid; gap: 8px; }
+    .footer-links a {
+      font-size: 14px;
+      color: rgba(255,255,255,.50);
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer__bottom p { font-size: 13px; color: rgba(255,255,255,.35); }
+
+    /* ══════════════════════════════════════════
+       TOAST
+    ══════════════════════════════════════════ */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #fff;
+      padding: 13px 22px;
+      border-radius: var(--r-lg);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--sh-md);
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity .35s var(--e), transform .35s var(--es);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast svg { width: 18px; height: 18px; color: var(--sage); }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════ */
+    @media (max-width: 1000px) {
+      .hero__inner { grid-template-columns: 1fr; }
+      .hero__visual { display: none; }
+      .about__grid { grid-template-columns: 1fr; }
+      .about__portrait { display: none; }
+      .services__grid { grid-template-columns: 1fr 1fr; }
+      .schedule__grid { grid-template-columns: 1fr; }
+      .testimonials__grid { grid-template-columns: 1fr 1fr; }
+      .location__grid { grid-template-columns: 1fr; }
+      .contact__grid { grid-template-columns: 1fr; }
+      .footer__top { grid-template-columns: 1fr 1fr; }
+      .nav { display: none; }
+      .btn-rdv.desktop { display: none; }
+      .burger { display: inline-flex; }
+    }
+
+    @media (max-width: 640px) {
+      .services__grid { grid-template-columns: 1fr; }
+      .testimonials__grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer__top { grid-template-columns: 1fr; gap: 28px; }
+      .hero__stats { flex-direction: column; gap: 16px; }
+      .hero { min-height: unset; }
+      .section { padding: 64px 0; }
+      .footer__bottom { flex-direction: column; text-align: center; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Progress bar -->
+  <div class="progress-bar" id="progress"></div>
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+
+      <a class="brand" href="#top" aria-label="Retour au début">
+        <div class="brand__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+            <path d="M9 12h6M12 9v6"/><circle cx="12" cy="12" r="10"/>
+          </svg>
+        </div>
+        <div class="brand__text">
+          <span class="brand__name">Dr. Sarah Benali</span>
+          <span class="brand__sub">Médecin Généraliste</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#about">À propos</a>
+        <a href="#services">Services</a>
+        <a href="#schedule">Horaires</a>
+        <a href="#testimonials">Avis</a>
+        <a href="#location">Adresse</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:12px">
+        <a href="#contact" class="btn-rdv desktop">Prendre RDV</a>
+        <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container mobile-menu__inner">
+        <a href="#about"        class="mobile-link">À propos</a>
+        <a href="#services"     class="mobile-link">Services</a>
+        <a href="#schedule"     class="mobile-link">Horaires</a>
+        <a href="#testimonials" class="mobile-link">Avis patients</a>
+        <a href="#location"     class="mobile-link">Adresse</a>
+        <a href="#contact"      class="mobile-link">Contact</a>
+        <a href="#contact"      class="btn btn--primary" style="justify-content:center;margin-top:4px">Prendre rendez-vous</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero" id="hero" aria-label="Présentation">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+
+        <div class="hero__copy">
+          <div class="hero__eyebrow">
+            <span aria-hidden="true"></span>
+            Cabinet ouvert · Consultations disponibles
+          </div>
+
+          <h1 class="hero__title">
+            Votre santé,<br>notre <em>priorité</em><br>absolue.
+          </h1>
+
+          <p class="hero__sub">
+            Un accompagnement médical bienveillant, rigoureux et personnalisé.
+            Consultations, bilans, suivis chroniques — disponible pour toute la famille.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--primary btn--lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Prendre rendez-vous
+            </a>
+            <a href="https://wa.me/212600000000?text=Bonjour%20Dr.%20Benali%2C%20je%20souhaite%20prendre%20un%20rendez-vous." target="_blank" rel="noopener" class="btn btn--outline-white btn--lg" style="color:#fff;border:1.5px solid rgba(255,255,255,.35)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.998 2C6.476 2 2 6.477 2 12.001c0 1.765.469 3.418 1.28 4.857L2 22l5.232-1.263A9.953 9.953 0 0011.998 22C17.522 22 22 17.523 22 12S17.522 2 11.998 2zm0 18.198a8.18 8.18 0 01-4.162-1.135l-.299-.177-3.104.75.78-2.987-.196-.307A8.162 8.162 0 013.8 12c0-4.519 3.678-8.198 8.198-8.198 4.52 0 8.199 3.679 8.199 8.198 0 4.52-3.679 8.198-8.199 8.198z"/></svg>
+              WhatsApp
+            </a>
+          </div>
+
+          <div class="hero__stats">
+            <div class="stat">
+              <span class="stat__n">15+</span>
+              <span class="stat__l">Années d'expérience</span>
+            </div>
+            <div class="stat">
+              <span class="stat__n">2800+</span>
+              <span class="stat__l">Patients suivis</span>
+            </div>
+            <div class="stat">
+              <span class="stat__n">98%</span>
+              <span class="stat__l">Satisfaction patients</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero visual -->
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero-card">
+            <div class="hero-card__header">
+              <div class="avatar">SB</div>
+              <div class="doc-info">
+                <span class="doc-name">Dr. Sarah Benali</span>
+                <span class="doc-spec">Médecin Généraliste</span>
+              </div>
+              <div class="badge-online">Disponible</div>
+            </div>
+            <div class="hero-slot">
+              <div><div class="slot-time">09h00 – 09h30</div><div class="slot-type">Consultation générale</div></div>
+              <span class="slot-tag slot-tag--taken">Réservé</span>
+            </div>
+            <div class="hero-slot">
+              <div><div class="slot-time">10h00 – 10h30</div><div class="slot-type">Bilan de santé</div></div>
+              <span class="slot-tag slot-tag--free">Libre ✓</span>
+            </div>
+            <div class="hero-slot">
+              <div><div class="slot-time">11h00 – 11h30</div><div class="slot-type">Suivi chronique</div></div>
+              <span class="slot-tag slot-tag--free">Libre ✓</span>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="mini-card">
+              <div class="mini-icon" style="background:rgba(143,188,143,.15)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#8fbc8f" stroke-width="2" stroke-linecap="round"><path d="M9 12h6M12 9v6"/><circle cx="12" cy="12" r="10"/></svg>
+              </div>
+              <div class="mini-text">
+                <strong>Urgences</strong>
+                <span>Sur appel</span>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-icon" style="background:rgba(201,169,110,.15)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+              </div>
+              <div class="mini-text">
+                <strong>À domicile</strong>
+                <span>Visites possibles</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════ ABOUT ══════════ -->
+    <section class="section" id="about" aria-label="À propos du médecin">
+      <div class="container about__grid">
+
+        <div class="about__portrait reveal">
+          <div class="portrait-wrap">
+            <!-- SVG Doctor illustration -->
+            <svg class="portrait-svg" viewBox="0 0 300 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Body -->
+              <ellipse cx="150" cy="380" rx="90" ry="30" fill="rgba(30,69,107,0.4)"/>
+              <!-- White coat -->
+              <rect x="70" y="180" width="160" height="200" rx="20" fill="#e8f4f8" opacity=".95"/>
+              <rect x="70" y="180" width="70" height="200" rx="10" fill="white"/>
+              <rect x="160" y="180" width="70" height="200" rx="10" fill="white"/>
+              <!-- Shirt -->
+              <rect x="115" y="180" width="70" height="200" fill="#2a7f7f" opacity=".9"/>
+              <!-- Stethoscope -->
+              <path d="M110 230 Q100 280 130 300 Q160 320 170 290 Q180 260 160 240" stroke="#0d2137" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>
+              <circle cx="110" cy="230" r="8" fill="#c9a96e" opacity=".9"/>
+              <circle cx="160" cy="300" r="12" stroke="#0d2137" stroke-width="4" fill="#e8f4f8" opacity=".9"/>
+              <!-- Neck -->
+              <rect x="130" y="140" width="40" height="50" rx="10" fill="#f5d5b8"/>
+              <!-- Head -->
+              <ellipse cx="150" cy="120" rx="50" ry="58" fill="#f5d5b8"/>
+              <!-- Hair -->
+              <ellipse cx="150" cy="75" rx="52" ry="35" fill="#3a2010"/>
+              <path d="M100 90 Q90 130 98 140" stroke="#3a2010" stroke-width="10" stroke-linecap="round" fill="none"/>
+              <path d="M200 90 Q210 130 202 140" stroke="#3a2010" stroke-width="10" stroke-linecap="round" fill="none"/>
+              <!-- Face features -->
+              <ellipse cx="133" cy="115" rx="6" ry="7" fill="white"/>
+              <ellipse cx="167" cy="115" rx="6" ry="7" fill="white"/>
+              <circle cx="133" cy="116" r="3.5" fill="#2a3a5a"/>
+              <circle cx="167" cy="116" r="3.5" fill="#2a3a5a"/>
+              <path d="M138 135 Q150 143 162 135" stroke="#c08060" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <!-- ID badge -->
+              <rect x="168" y="195" width="45" height="30" rx="6" fill="#2a7f7f" opacity=".9"/>
+              <rect x="171" y="198" width="39" height="24" rx="4" fill="white" opacity=".9"/>
+              <rect x="174" y="202" width="20" height="3" rx="1.5" fill="#2a7f7f"/>
+              <rect x="174" y="207" width="14" height="2" rx="1" fill="#8fbc8f"/>
+              <rect x="174" y="211" width="16" height="2" rx="1" fill="#8fbc8f"/>
+            </svg>
+
+            <div class="portrait-badge">
+              <div class="pb-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 12h6M12 9v6"/><circle cx="12" cy="12" r="10"/></svg>
+              </div>
+              <div class="pb-text">
+                <strong>15+</strong>
+                <span>Années d'expérience</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about__content">
+          <div class="reveal">
+            <span class="section-label">À propos</span>
+            <h2 class="section-title">Une médecine humaine,<br><em style="font-style:italic;color:var(--teal)">à votre écoute.</em></h2>
+            <p class="about__bio">
+              Diplômée de la Faculté de Médecine de Casablanca, le Dr. Sarah Benali exerce la médecine générale depuis plus de 15 ans. Passionnée par la relation médecin-patient, elle place l'écoute et la bienveillance au cœur de chaque consultation.
+            </p>
+            <p class="about__bio">
+              Son approche globale de la santé lui permet de prendre en charge aussi bien les pathologies aiguës que le suivi des maladies chroniques, avec une attention particulière portée à la prévention et à l'éducation thérapeutique.
+            </p>
+          </div>
+
+          <div class="certs reveal reveal-d1">
+            <div class="cert">
+              <span class="cert-dot"></span>
+              <span>Diplôme d'État de Docteur en Médecine — Faculté de Casablanca</span>
+            </div>
+            <div class="cert">
+              <span class="cert-dot"></span>
+              <span>Certificat en Médecine Interne & Maladies Chroniques</span>
+            </div>
+            <div class="cert">
+              <span class="cert-dot"></span>
+              <span>Formation continue en Pédiatrie & Santé Maternelle</span>
+            </div>
+            <div class="cert">
+              <span class="cert-dot"></span>
+              <span>Membre de l'Ordre National des Médecins du Maroc</span>
+            </div>
+          </div>
+
+          <div class="reveal reveal-d2">
+            <a href="#contact" class="btn btn--primary">Prendre rendez-vous</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════ SERVICES ══════════ -->
+    <section class="section section--alt" id="services" aria-label="Services médicaux">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Services</span>
+          <h2 class="section-title">Ce que nous proposons</h2>
+          <p class="section-sub">Une prise en charge complète, de la consultation simple au suivi de longue durée, pour vous et toute votre famille.</p>
+        </div>
+
+        <div class="services__grid">
+
+          <article class="service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 12h6M12 9v6"/><circle cx="12" cy="12" r="10"/></svg>
+            </div>
+            <h3 class="service-title">Consultation générale</h3>
+            <p class="service-desc">Diagnostic, prescription et orientation pour tous les symptômes courants. Adultes et enfants.</p>
+            <ul class="service-list">
+              <li>Maladies infectieuses (grippe, angine…)</li>
+              <li>Douleurs, fièvre, fatigue</li>
+              <li>Prescriptions & renouvellements</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal reveal-d1">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3 class="service-title">Maladies chroniques</h3>
+            <p class="service-desc">Suivi rigoureux des pathologies de longue durée avec ajustement thérapeutique régulier.</p>
+            <ul class="service-list">
+              <li>Diabète & hypertension</li>
+              <li>Asthme & maladies respiratoires</li>
+              <li>Bilan annuel personnalisé</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal reveal-d2">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <h3 class="service-title">Bilan & prévention</h3>
+            <p class="service-desc">Bilans de santé complets pour détecter tôt et prévenir les risques majeurs.</p>
+            <ul class="service-list">
+              <li>Bilan lipidique & glycémique</li>
+              <li>Dépistages recommandés</li>
+              <li>Vaccinations à jour</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal reveal-d3">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <h3 class="service-title">Pédiatrie</h3>
+            <p class="service-desc">Suivi de croissance et santé de l'enfant de la naissance à l'adolescence.</p>
+            <ul class="service-list">
+              <li>Carnet de santé & vaccins</li>
+              <li>Maladies infantiles</li>
+              <li>Conseils nutritionnels</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal reveal-d1">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3 class="service-title">Visites à domicile</h3>
+            <p class="service-desc">Pour les patients à mobilité réduite ou les cas nécessitant une intervention sur place.</p>
+            <ul class="service-list">
+              <li>Personnes âgées & handicapées</li>
+              <li>Post-hospitalisation</li>
+              <li>Urgences modérées</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal reveal-d2">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h3 class="service-title">Téléconsultation</h3>
+            <p class="service-desc">Consultations à distance pour le suivi, les renouvellements et les avis médicaux rapides.</p>
+            <ul class="service-list">
+              <li>Disponible par vidéo ou WhatsApp</li>
+              <li>Ordonnances électroniques</li>
+              <li>Comptes-rendus envoyés</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ SCHEDULE ══════════ -->
+    <section class="section" id="schedule" aria-label="Horaires d'ouverture">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Horaires</span>
+          <h2 class="section-title">Nous sommes disponibles</h2>
+          <p class="section-sub">Le cabinet est ouvert 6 jours sur 7. En dehors des heures d'ouverture, contactez-nous via WhatsApp pour les urgences.</p>
+        </div>
+
+        <div class="schedule__grid">
+
+          <div class="schedule-table reveal">
+            <div class="schedule-header">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <h3>Planning de la semaine</h3>
+            </div>
+            <div class="schedule-row">
+              <span class="day-name">Lundi</span>
+              <span class="day-hours">08h30 – 12h30 · 14h30 – 18h30</span>
+              <span class="day-badge day-badge--open">Ouvert</span>
+            </div>
+            <div class="schedule-row">
+              <span class="day-name">Mardi</span>
+              <span class="day-hours">08h30 – 12h30 · 14h30 – 18h30</span>
+              <span class="day-badge day-badge--open">Ouvert</span>
+            </div>
+            <div class="schedule-row">
+              <span class="day-name">Mercredi</span>
+              <span class="day-hours">08h30 – 13h00</span>
+              <span class="day-badge day-badge--open">Ouvert</span>
+            </div>
+            <div class="schedule-row">
+              <span class="day-name">Jeudi</span>
+              <span class="day-hours">08h30 – 12h30 · 14h30 – 18h30</span>
+              <span class="day-badge day-badge--open">Ouvert</span>
+            </div>
+            <div class="schedule-row">
+              <span class="day-name">Vendredi</span>
+              <span class="day-hours">09h00 – 12h30 · 15h00 – 18h00</span>
+              <span class="day-badge day-badge--open">Ouvert</span>
+            </div>
+            <div class="schedule-row">
+              <span class="day-name">Samedi</span>
+              <span class="day-hours">09h00 – 13h00</span>
+              <span class="day-badge day-badge--open">Ouvert</span>
+            </div>
+            <div class="schedule-row">
+              <span class="day-name">Dimanche</span>
+              <span class="day-hours">—</span>
+              <span class="day-badge day-badge--closed">Fermé</span>
+            </div>
+          </div>
+
+          <div class="info-cards">
+            <div class="info-card reveal reveal-d1">
+              <div class="info-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14h0v2.92z" transform="translate(1 1)"/></svg>
+              </div>
+              <div class="info-card__body">
+                <div class="info-card__title">Téléphone du cabinet</div>
+                <div class="info-card__text">+212 (0) 5 22 00 00 00<br><span style="font-size:12px;color:var(--text-3)">Urgences : +212 (0) 6 00 00 00 00</span></div>
+              </div>
+            </div>
+
+            <div class="info-card reveal reveal-d2">
+              <div class="info-card__icon info-card__icon--teal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="info-card__body">
+                <div class="info-card__title">Adresse du cabinet</div>
+                <div class="info-card__text">12 Rue des Fleurs, Maarif<br>Casablanca 20100, Maroc</div>
+              </div>
+            </div>
+
+            <div class="info-card reveal reveal-d3">
+              <div class="info-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              </div>
+              <div class="info-card__body">
+                <div class="info-card__title">Consultations sans RDV</div>
+                <div class="info-card__text">Acceptées selon disponibilité. Nous vous conseillons de prendre rendez-vous.</div>
+              </div>
+            </div>
+
+            <a href="https://wa.me/212600000000?text=Bonjour%20Dr.%20Benali%2C%20j'ai%20une%20urgence%20et%20j'aimerais%20vous%20contacter." target="_blank" rel="noopener" class="info-card reveal reveal-d4" style="text-decoration:none;background:rgba(37,211,102,.06);border-color:rgba(37,211,102,.20);cursor:pointer">
+              <div class="info-card__icon" style="background:rgba(37,211,102,.15)">
+                <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.998 2C6.476 2 2 6.477 2 12.001c0 1.765.469 3.418 1.28 4.857L2 22l5.232-1.263A9.953 9.953 0 0011.998 22C17.522 22 22 17.523 22 12S17.522 2 11.998 2zm0 18.198a8.18 8.18 0 01-4.162-1.135l-.299-.177-3.104.75.78-2.987-.196-.307A8.162 8.162 0 013.8 12c0-4.519 3.678-8.198 8.198-8.198 4.52 0 8.199 3.679 8.199 8.198 0 4.52-3.679 8.198-8.199 8.198z"/></svg>
+              </div>
+              <div class="info-card__body">
+                <div class="info-card__title" style="color:#1a7a42">WhatsApp urgences</div>
+                <div class="info-card__text">Message direct au médecin. Réponse rapide garantie.</div>
+              </div>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ TESTIMONIALS ══════════ -->
+    <section class="section section--alt" id="testimonials" aria-label="Avis patients">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Témoignages</span>
+          <h2 class="section-title">Ce que disent nos patients</h2>
+          <p class="section-sub">La confiance de nos patients est notre plus grande récompense. Voici quelques témoignages.</p>
+        </div>
+
+        <div class="testimonials__grid">
+
+          <article class="testi-card reveal">
+            <div class="testi-stars" aria-label="5 étoiles">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="testi-text">"Dr. Benali est une médecin exceptionnelle. Elle prend le temps d'écouter et d'expliquer chaque diagnostic. Je me sens vraiment en confiance à chaque consultation."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:linear-gradient(135deg,var(--teal),var(--teal-l))">L</div>
+              <div>
+                <div class="testi-name">Leila M.</div>
+                <div class="testi-role">Patiente depuis 8 ans</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testi-card reveal reveal-d1">
+            <div class="testi-stars" aria-label="5 étoiles">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="testi-text">"Suivi de mon diabète impeccable depuis 3 ans. Elle adapte mon traitement avec beaucoup de précision. Très disponible, même pour des questions entre les consultations."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:linear-gradient(135deg,var(--navy-2),var(--navy-3))">K</div>
+              <div>
+                <div class="testi-name">Karim B.</div>
+                <div class="testi-role">Patient diabétique, 3 ans</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testi-card reveal reveal-d2">
+            <div class="testi-stars" aria-label="5 étoiles">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="testi-text">"Elle suit mes trois enfants depuis leur naissance. Un vrai médecin de famille, disponible, rassurante. Le cabinet est propre, l'accueil chaleureux. Je recommande."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:linear-gradient(135deg,#8fbc8f,#5da85d)">F</div>
+              <div>
+                <div class="testi-name">Fatima Z.</div>
+                <div class="testi-role">Mère de famille, 5 ans</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ LOCATION ══════════ -->
+    <section class="section" id="location" aria-label="Localisation du cabinet">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Adresse</span>
+          <h2 class="section-title">Comment nous trouver</h2>
+          <p class="section-sub">Situé au cœur du quartier Maarif à Casablanca, le cabinet est accessible en transport en commun et dispose de parking à proximité.</p>
+        </div>
+
+        <div class="location__grid">
+
+          <div class="map-placeholder reveal">
+            <!-- Stylized map SVG -->
+            <svg class="map-placeholder__svg" viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg">
+              <rect width="500" height="380" fill="#1a3050"/>
+              <!-- Roads -->
+              <rect x="0" y="160" width="500" height="30" fill="#1e456b" opacity=".8"/>
+              <rect x="0" y="240" width="500" height="20" fill="#1e456b" opacity=".6"/>
+              <rect x="180" y="0" width="30" height="380" fill="#1e456b" opacity=".8"/>
+              <rect x="300" y="0" width="20" height="380" fill="#1e456b" opacity=".6"/>
+              <rect x="80" y="0" width="16" height="380" fill="#163352" opacity=".5"/>
+              <!-- Road labels -->
+              <text x="250" y="180" text-anchor="middle" fill="rgba(255,255,255,.35)" font-size="11" font-family="sans-serif">Rue des Fleurs</text>
+              <!-- Blocks -->
+              <rect x="20"  y="20"  width="140" height="120" rx="6" fill="#163352" opacity=".7"/>
+              <rect x="230" y="20"  width="50"  height="120" rx="4" fill="#163352" opacity=".6"/>
+              <rect x="330" y="20"  width="150" height="120" rx="6" fill="#163352" opacity=".5"/>
+              <rect x="20"  y="210" width="140" height="150" rx="6" fill="#163352" opacity=".6"/>
+              <rect x="230" y="210" width="50"  height="150" rx="4" fill="#163352" opacity=".5"/>
+              <rect x="330" y="210" width="150" height="150" rx="6" fill="#163352" opacity=".6"/>
+              <!-- Green spots -->
+              <circle cx="60" cy="80" r="20" fill="#2a5a2a" opacity=".5"/>
+              <circle cx="400" cy="280" r="25" fill="#2a5a2a" opacity=".4"/>
+              <!-- Cabinet marker glow -->
+              <circle cx="195" cy="175" r="28" fill="rgba(201,169,110,.15)"/>
+              <circle cx="195" cy="175" r="18" fill="rgba(201,169,110,.25)"/>
+              <circle cx="195" cy="175" r="10" fill="#c9a96e"/>
+              <circle cx="195" cy="175" r="5" fill="white"/>
+            </svg>
+            <div class="map-pin" aria-hidden="true">
+              <div class="map-pin__dot"></div>
+              <div class="map-pin__shadow"></div>
+            </div>
+          </div>
+
+          <div class="directions-cards reveal reveal-d1">
+            <a href="https://maps.google.com/?q=Maarif+Casablanca" target="_blank" rel="noopener" class="dir-card">
+              <div class="dir-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="dir-body">
+                <div class="dir-title">12 Rue des Fleurs, Maarif</div>
+                <div class="dir-sub">Casablanca 20100 — Ouvrir dans Google Maps</div>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--text-3);margin-left:auto;flex-shrink:0"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <div class="dir-card">
+              <div class="dir-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 4v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              </div>
+              <div class="dir-body">
+                <div class="dir-title">En voiture</div>
+                <div class="dir-sub">Parking gratuit dans la rue, accès facile depuis le Boulevard Zerktouni</div>
+              </div>
+            </div>
+
+            <div class="dir-card">
+              <div class="dir-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg>
+              </div>
+              <div class="dir-body">
+                <div class="dir-title">En transport en commun</div>
+                <div class="dir-sub">Bus n°5, 22 · Arrêt « Maarif Centre » à 3 min à pied</div>
+              </div>
+            </div>
+
+            <div class="dir-card">
+              <div class="dir-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div class="dir-body">
+                <div class="dir-title">Accès personnes à mobilité réduite</div>
+                <div class="dir-sub">Cabinet au rez-de-chaussée, rampe d'accès disponible</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ CTA BANNER ══════════ -->
+    <div class="cta-banner" role="complementary" aria-label="Appel à l'action">
+      <div class="container cta-banner__inner">
+        <h2>Besoin d'une consultation ?</h2>
+        <p>Prenez rendez-vous en quelques secondes, ou contactez-nous directement via WhatsApp pour toute question urgente.</p>
+        <div class="cta-banner__actions">
+          <a href="#contact" class="btn btn--white btn--lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Prendre rendez-vous
+          </a>
+          <a href="https://wa.me/212600000000?text=Bonjour%20Dr.%20Benali%2C%20j'aimerais%20prendre%20rendez-vous%20ou%20poser%20une%20question." target="_blank" rel="noopener" class="btn btn--outline-white btn--lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.998 2C6.476 2 2 6.477 2 12.001c0 1.765.469 3.418 1.28 4.857L2 22l5.232-1.263A9.953 9.953 0 0011.998 22C17.522 22 22 17.523 22 12S17.522 2 11.998 2zm0 18.198a8.18 8.18 0 01-4.162-1.135l-.299-.177-3.104.75.78-2.987-.196-.307A8.162 8.162 0 013.8 12c0-4.519 3.678-8.198 8.198-8.198 4.52 0 8.199 3.679 8.199 8.198 0 4.52-3.679 8.198-8.199 8.198z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ CONTACT ══════════ -->
+    <section class="section" id="contact" aria-label="Formulaire de contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Contact</span>
+          <h2 class="section-title">Prenez rendez-vous</h2>
+          <p class="section-sub">Remplissez le formulaire ou contactez-nous directement par WhatsApp ou Email. Nous vous répondons dans les 2 heures ouvrables.</p>
+        </div>
+
+        <div class="contact__grid">
+
+          <!-- Info panel -->
+          <div class="contact-info reveal">
+            <h3>Nous contacter</h3>
+            <p>Plusieurs façons de nous joindre selon votre préférence.</p>
+
+            <div class="cinfo-rows">
+              <div class="cinfo-row">
+                <div class="cinfo-row__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14h0v2.92z" transform="translate(1 1)"/></svg>
+                </div>
+                <div class="cinfo-row__body">
+                  <span class="cinfo-row__label">Téléphone</span>
+                  <span class="cinfo-row__value">+212 (0) 5 22 00 00 00</span>
+                </div>
+              </div>
+
+              <div class="cinfo-row">
+                <div class="cinfo-row__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div class="cinfo-row__body">
+                  <span class="cinfo-row__label">Email</span>
+                  <span class="cinfo-row__value">contact@drbenali.ma</span>
+                </div>
+              </div>
+
+              <div class="cinfo-row">
+                <div class="cinfo-row__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div class="cinfo-row__body">
+                  <span class="cinfo-row__label">Adresse</span>
+                  <span class="cinfo-row__value">12 Rue des Fleurs, Maarif — Casablanca</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-ctas">
+              <a href="https://wa.me/212600000000?text=Bonjour%20Dr.%20Benali%2C%20je%20souhaite%20prendre%20un%20rendez-vous.%20Merci." target="_blank" rel="noopener" class="contact-cta-btn contact-cta-btn--wa">
+                <span class="cta-btn-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.998 2C6.476 2 2 6.477 2 12.001c0 1.765.469 3.418 1.28 4.857L2 22l5.232-1.263A9.953 9.953 0 0011.998 22C17.522 22 22 17.523 22 12S17.522 2 11.998 2zm0 18.198a8.18 8.18 0 01-4.162-1.135l-.299-.177-3.104.75.78-2.987-.196-.307A8.162 8.162 0 013.8 12c0-4.519 3.678-8.198 8.198-8.198 4.52 0 8.199 3.679 8.199 8.198 0 4.52-3.679 8.198-8.199 8.198z"/></svg>
+                </span>
+                Contacter via WhatsApp
+              </a>
+
+              <a href="mailto:contact@drbenali.ma?subject=Demande%20de%20rendez-vous&body=Bonjour%20Dr.%20Benali%2C%0A%0AJe%20souhaite%20prendre%20rendez-vous.%0A%0ANom%20:%20%0ATél%20:%20%0AMotif%20:%20%0A%0AMerci." class="contact-cta-btn contact-cta-btn--mail">
+                <span class="cta-btn-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                Envoyer un Email
+              </a>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <div class="contact-form reveal reveal-d1">
+            <h3>Demande de rendez-vous</h3>
+            <p>Remplissez ce formulaire et nous vous contacterons sous 2h ouvrables.</p>
+
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="fname">Prénom *</label>
+                  <input type="text" id="fname" name="fname" placeholder="Votre prénom" required autocomplete="given-name"/>
+                </div>
+                <div class="field">
+                  <label for="lname">Nom *</label>
+                  <input type="text" id="lname" name="lname" placeholder="Votre nom" required autocomplete="family-name"/>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="phone">Téléphone *</label>
+                  <input type="tel" id="phone" name="phone" placeholder="+212..." required autocomplete="tel"/>
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" placeholder="votre@email.ma" autocomplete="email"/>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="motif">Motif de consultation *</label>
+                <select id="motif" name="motif" required>
+                  <option value="" disabled selected>Choisir un motif…</option>
+                  <option>Consultation générale</option>
+                  <option>Bilan de santé</option>
+                  <option>Suivi maladie chronique</option>
+                  <option>Pédiatrie (enfant)</option>
+                  <option>Renouvellement ordonnance</option>
+                  <option>Téléconsultation</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="message">Message (optionnel)</label>
+                <textarea id="message" name="message" rows="4" placeholder="Décrivez votre demande ou précisez vos disponibilités…"></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn--primary btn--lg" id="submitBtn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  Envoyer la demande
+                </button>
+                <button type="button" class="btn btn--wa" id="sendWA">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.998 2C6.476 2 2 6.477 2 12.001c0 1.765.469 3.418 1.28 4.857L2 22l5.232-1.263A9.953 9.953 0 0011.998 22C17.522 22 22 17.523 22 12S17.522 2 11.998 2zm0 18.198a8.18 8.18 0 01-4.162-1.135l-.299-.177-3.104.75.78-2.987-.196-.307A8.162 8.162 0 013.8 12c0-4.519 3.678-8.198 8.198-8.198 4.52 0 8.199 3.679 8.199 8.198 0 4.52-3.679 8.198-8.199 8.198z"/></svg>
+                  Via WhatsApp
+                </button>
+              </div>
+
+              <p class="form-note">
+                🔒 Vos données restent confidentielles et ne sont utilisées qu'aux fins de la prise de rendez-vous.
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer" aria-label="Pied de page">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer-brand">
+          <div class="brand">
+            <div class="brand__mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M9 12h6M12 9v6"/><circle cx="12" cy="12" r="10"/></svg>
+            </div>
+            <div class="brand__text">
+              <span class="brand__name">Dr. Sarah Benali</span>
+              <span class="brand__sub">Médecin Généraliste</span>
+            </div>
+          </div>
+          <p class="footer-desc">Cabinet médical généraliste à Casablanca. Accompagnement bienveillant, rigoureux et personnalisé pour toute la famille.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <div class="footer-links">
+            <a href="#about">À propos</a>
+            <a href="#services">Services</a>
+            <a href="#schedule">Horaires</a>
+            <a href="#testimonials">Avis patients</a>
+            <a href="#location">Adresse</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <div class="footer-links">
+            <a href="#services">Consultation générale</a>
+            <a href="#services">Maladies chroniques</a>
+            <a href="#services">Bilan de santé</a>
+            <a href="#services">Pédiatrie</a>
+            <a href="#services">Visites à domicile</a>
+            <a href="#services">Téléconsultation</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact rapide</h4>
+          <div class="footer-links">
+            <a href="tel:+212522000000">📞 05 22 00 00 00</a>
+            <a href="mailto:contact@drbenali.ma">📧 contact@drbenali.ma</a>
+            <a href="https://wa.me/212600000000?text=Bonjour%20Dr.%20Benali" target="_blank" rel="noopener">💬 WhatsApp</a>
+            <a href="https://maps.google.com/?q=Maarif+Casablanca" target="_blank" rel="noopener">📍 12 Rue des Fleurs, Maarif</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© <span id="year"></span> Dr. Sarah Benali — Cabinet Médical. Tous droits réservés.</p>
+        <p style="font-size:12px;color:rgba(255,255,255,.25)">Numéro CNOM : 123456 · Casablanca, Maroc</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toastMsg">Message envoyé avec succès !</span>
+  </div>
+
+  <script>
+    // ── Year ──────────────────────────────────────────
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ── Progress bar ──────────────────────────────────
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (window.scrollY / max * 100) + '%';
+    }, { passive: true });
+
+    // ── Burger menu ───────────────────────────────────
+    const burger      = document.getElementById('burger');
+    const mobileMenu  = document.getElementById('mobileMenu');
+
+    burger.addEventListener('click', () => {
+      const open = burger.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open);
+      mobileMenu.hidden = !open;
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        burger.classList.remove('open');
+        burger.setAttribute('aria-expanded', false);
+        mobileMenu.hidden = true;
+      });
+    });
+
+    // ── Reveal on scroll ──────────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Toast helper ──────────────────────────────────
+    let toastTimer;
+    function showToast(msg, duration = 3500) {
+      const toast   = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), duration);
+    }
+
+    // ── Contact form ──────────────────────────────────
+    const form     = document.getElementById('contactForm');
+    const sendWA   = document.getElementById('sendWA');
+    const submitBtn= document.getElementById('submitBtn');
+
+    // WhatsApp button — builds message from form
+    sendWA.addEventListener('click', () => {
+      const fname  = document.getElementById('fname').value.trim();
+      const lname  = document.getElementById('lname').value.trim();
+      const phone  = document.getElementById('phone').value.trim();
+      const motif  = document.getElementById('motif').value;
+      const message= document.getElementById('message').value.trim();
+
+      if (!fname || !phone) {
+        showToast('⚠️ Veuillez renseigner votre prénom et téléphone.', 3000);
+        return;
+      }
+
+      const waNumber = '212600000000'; // ← Remplacez par votre numéro WhatsApp
+      const text = [
+        `Bonjour Dr. Benali,`,
+        ``,
+        `Je souhaite prendre rendez-vous.`,
+        ``,
+        `👤 Nom : ${fname} ${lname}`,
+        `📞 Tél : ${phone}`,
+        motif  ? `🩺 Motif : ${motif}`    : '',
+        message? `📝 Message : ${message}` : '',
+        ``,
+        `Merci.`
+      ].filter(Boolean).join('\n');
+
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener');
+      showToast('✅ Redirection vers WhatsApp…');
+    });
+
+    // Email / form submit
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const fname  = document.getElementById('fname').value.trim();
+      const lname  = document.getElementById('lname').value.trim();
+      const phone  = document.getElementById('phone').value.trim();
+      const email  = document.getElementById('email').value.trim();
+      const motif  = document.getElementById('motif').value;
+      const message= document.getElementById('message').value.trim();
+
+      if (!fname || !phone || !motif) {
+        showToast('⚠️ Veuillez remplir les champs obligatoires.', 3500);
+        return;
+      }
+
+      // Build mailto link as fallback (replace with EmailJS/backend integration)
+      const subject = encodeURIComponent(`Demande de RDV — ${fname} ${lname}`);
+      const body = encodeURIComponent([
+        `Bonjour Dr. Benali,`,
+        ``,
+        `Nouvelle demande de rendez-vous :`,
+        ``,
+        `Nom : ${fname} ${lname}`,
+        `Téléphone : ${phone}`,
+        email  ? `Email : ${email}`     : '',
+        `Motif : ${motif}`,
+        message? `Message : ${message}` : '',
+        ``,
+        `Merci.`
+      ].filter(Boolean).join('\n'));
+
+      // Animate button
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Envoyé !
+      `;
+      submitBtn.style.background = '#10b981';
+
+      showToast('✅ Merci ! Redirection vers votre email…', 4000);
+
+      // Open mailto (replace with real EmailJS or backend for production)
+      setTimeout(() => {
+        window.location.href = `mailto:contact@drbenali.ma?subject=${subject}&body=${body}`;
+      }, 800);
+
+      // Reset form after delay
+      setTimeout(() => {
+        form.reset();
+        submitBtn.disabled = false;
+        submitBtn.style.background = '';
+        submitBtn.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Envoyer la demande
+        `;
+      }, 5000);
+    });
+
+    // ── Active nav link on scroll ─────────────────────
+    const sections = document.querySelectorAll('section[id], div[id="contact"]');
+    const navLinks  = document.querySelectorAll('.nav a[href^="#"]');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = e.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.style.color = link.getAttribute('href') === `#${id}`
+              ? 'var(--teal)'
+              : '';
+            link.style.background = link.getAttribute('href') === `#${id}`
+              ? 'var(--teal-dim)'
+              : '';
+          });
+        }
+      });
+    }, { threshold: 0.45 });
+
+    document.querySelectorAll('section[id]').forEach(s => navObserver.observe(s));
+  </script>
+</body>
+</html>
